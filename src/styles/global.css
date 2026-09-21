@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: #fafafa;
+    --foreground: #09090b;
+    --muted: #f4f4f5;
+    --muted-foreground: #71717a;
+    --border: #e4e4e7;
+    --card: #ffffff;
+    --card-foreground: #09090b;
+  }
+
+  .dark {
+    --background: #09090b;
+    --foreground: #f4f4f5;
+    --muted: #18181b;
+    --muted-foreground: #a1a1aa;
+    --border: #27272a;
+    --card: #121215;
+    --card-foreground: #f4f4f5;
+  }
+
+  * {
+    border-color: var(--border);
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: rgba(39, 39, 42, 0.15);
+    color: inherit;
+  }
+
+  .dark ::selection {
+    background-color: rgba(244, 244, 245, 0.2);
+    color: inherit;
+  }
+}
+
+/* Drafting grid hairline accents */
+.draft-border-b {
+  position: relative;
+}
+.draft-border-b::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border);
+  mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
+  -webkit-mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
+}
+
+.draft-border-t {
+  position: relative;
+}
+.draft-border-t::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--border);
+  mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
+  -webkit-mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
+}
+
+/* Subtle crosshair markers */
+.crosshair-tl::before {
+  content: '+';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.crosshair-tr::after {
+  content: '+';
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  font-family: monospace;
+  font-size: 11px;
+  color: var(--muted-foreground);
+  opacity: 0.45;
+  pointer-events: none;
+}

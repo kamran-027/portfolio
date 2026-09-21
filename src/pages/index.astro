@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import GithubGraph from '../components/GithubGraph.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import TechStack from '../components/TechStack.astro';
+import Footer from '../components/Footer.astro';
+import { featuredProjects, inProgressProject } from '../data/projects';
+---
+
+<BaseLayout
+  title="Kamran Khan — Full-Stack & Systems Engineer"
+  description="Personal engineering portfolio of Kamran Khan. Building autonomous agents, developer tooling, and modern web applications."
+>
+  <main class="max-w-2xl mx-auto px-4 sm:px-6 relative">
+    <!-- Header -->
+    <Header />
+
+    <!-- Featured Projects -->
+    <section class="py-8 border-b border-zinc-200/70 dark:border-zinc-800/80" id="projects">
+      <div class="flex items-center justify-between mb-5">
+        <div class="space-y-0.5">
+          <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-zinc-400 dark:text-zinc-500">Selected Work</span>
+          <h2 class="text-base font-semibold text-zinc-900 dark:text-zinc-100 font-sans tracking-tight">Featured Projects</h2>
+        </div>
+        <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500">
+          0{featuredProjects.length}
+        </span>
+      </div>
+
+      <!-- Projects Stack -->
+      <div class="space-y-3.5">
+        {featuredProjects.map((project) => (
+          <ProjectCard project={project} />
+        ))}
+      </div>
+
+      <!-- In Progress / WIP -->
+      <div class="mt-6 pt-5 border-t border-dashed border-zinc-200 dark:border-zinc-800">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 dark:text-zinc-500 flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500/80 animate-pulse"></span>
+            In Active Development
+          </span>
+          <span class="text-[11px] font-mono text-zinc-400">WIP</span>
+        </div>
+        <ProjectCard project={inProgressProject} />
+      </div>
+    </section>
+
+    <!-- GitHub Activity -->
+    <GithubGraph />
+
+    <!-- Stack & Technologies -->
+    <TechStack />
+
+    <!-- Footer -->
+    <Footer />
+  </main>
+</BaseLayout>
