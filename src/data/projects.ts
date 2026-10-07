@@ -105,3 +105,24 @@ export const technicalArsenal = [
     ],
   },
 ];
+
+export const profile = {
+  name: 'Kamran Khan',
+  role: 'Product Engineer',
+  focus: 'Full-Stack & Agentic Systems',
+  location: 'Mumbai, India',
+  timeZone: 'Asia/Kolkata',
+  bio: 'Building autonomous AI agents, developer tooling, and modern full-stack web applications. Focused on clean system architecture, deterministic compiler pipelines, and low latency.',
+  availability: 'Open for engineering contracts, agent architecture, and full-stack systems roles.',
+  email: 'kamrankhan027.kk@gmail.com',
+  resume: '/Kamran_Khan_Resume.pdf',
+  calendar: 'https://cal.com/kamran-khan-027/30min',
+  githubHandle: 'kamran-027',
+};
+
+export const socialLinks = [
+  { label: 'GitHub', href: 'https://github.com/kamran-027' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/kamran-khan-065124104/' },
+  { label: 'npm', href: 'https://www.npmjs.com/package/@kamrankhan027/probe-ai' },
+  { label: 'Cal.com', href: 'https://cal.com/kamran-khan-027/30min' },
+];

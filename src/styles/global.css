@@ -4,101 +4,99 @@
 
 @layer base {
   :root {
-    --background: #fafafa;
-    --foreground: #09090b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --border: #e4e4e7;
-    --card: #ffffff;
-    --card-foreground: #09090b;
+    color-scheme: dark;
   }
 
-  .dark {
-    --background: #09090b;
-    --foreground: #f4f4f5;
-    --muted: #18181b;
-    --muted-foreground: #a1a1aa;
-    --border: #27272a;
-    --card: #121215;
-    --card-foreground: #f4f4f5;
+  html {
+    background-color: #070708;
   }
 
-  * {
-    border-color: var(--border);
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
-    font-feature-settings: "rlig" 1, "calt" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+    background-color: #070708;
+    color: #f3efe6;
+    font-feature-settings: 'rlig' 1, 'calt' 1, 'ss01' 1, 'cv11' 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(39, 39, 42, 0.15);
-    color: inherit;
+    background-color: rgba(216, 181, 109, 0.35);
+    color: #fff;
   }
 
-  .dark ::selection {
-    background-color: rgba(244, 244, 245, 0.2);
-    color: inherit;
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070708;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a30;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #a8843f;
+  }
+
+  :focus-visible {
+    outline: 1px solid #d8b56d;
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 }
 
-/* Drafting grid hairline accents */
-.draft-border-b {
-  position: relative;
-}
-.draft-border-b::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--border);
-  mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
-  -webkit-mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
+@layer components {
+  .text-gold-gradient {
+    background-image: linear-gradient(100deg, #a8843f 0%, #f1d9a3 30%, #d8b56d 50%, #fff4da 65%, #a8843f 100%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-ivory-dim;
+  }
+
+  .hairline {
+    background: linear-gradient(90deg, transparent, rgba(243, 239, 230, 0.14), transparent);
+    height: 1px;
+  }
 }
 
-.draft-border-t {
-  position: relative;
-}
-.draft-border-t::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 1px;
-  background: var(--border);
-  mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
-  -webkit-mask-image: repeating-linear-gradient(to right, black 0, black 3px, transparent 3px, transparent 7px);
-}
-
-/* Subtle crosshair markers */
-.crosshair-tl::before {
-  content: '+';
-  position: absolute;
-  top: -8px;
-  left: -8px;
-  font-family: monospace;
-  font-size: 11px;
-  color: var(--muted-foreground);
-  opacity: 0.45;
+/* Film grain overlay */
+.grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
   pointer-events: none;
+  z-index: 60;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.crosshair-tr::after {
-  content: '+';
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  font-family: monospace;
-  font-size: 11px;
-  color: var(--muted-foreground);
-  opacity: 0.45;
-  pointer-events: none;
+/* Hide native cursor only when the custom cursor is mounted on fine pointers */
+@media (pointer: fine) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    animation: none !important;
+  }
 }
